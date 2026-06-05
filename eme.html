@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>New Page</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* NAVBAR (same as index) */
+    .navbar{
+      position:absolute;
+      top:20px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:25px;
+
+      padding:12px 25px;
+      border-radius:50px;
+
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+
+      box-shadow: 0 0 20px rgba(0,255,120,0.2);
+      z-index:100;
+    }
+
+    .navbar a{
+      color:#fff;
+      font-family: "Times New Roman", serif;
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:1px;
+      transition:0.3s;
+      position:relative;
+      text-decoration:none;
+    }
+
+    .navbar a:hover{
+      color:#7be58a;
+      text-shadow:0 0 10px rgba(123,229,138,0.8);
+    }
+
+    .navbar a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:#7be58a;
+      transition:0.3s;
+    }
+
+    .navbar a:hover::after{
+      width:100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="eme.html">Random</a>
+  </nav>
+
+  <!-- BACKGROUND + HEARTS -->
+  <main class="bg">
+
+    <div class="hearts" id="hearts">
+      <!-- optional static hearts (can keep or remove) -->
+      <div class="heart heart1"></div>
+      <div class="heart heart2"></div>
+      <div class="heart heart3"></div>
+      <div class="heart heart4"></div>
+      <div class="heart heart5"></div>
+      <div class="heart heart6"></div>
+    </div>
+
+    <!-- PAGE CONTENT (CHANGE THIS PART ONLY) -->
+    <section class="content">
+      <p>
+        I created this website first as a present for your birthday, but also as a reminder of our relationship. I made this to store all of our memories together, and as we grow together, it will serve as something we can always look back on. I’m sorry that, as of today, this is the best I can do with my current abilities. But as we stay together longer, this website will continue to improve—just like our relationship. I’ll keep adding more memories, more details, and more effort as time goes on. One day, I hope we can look back at this and see how far we’ve come together. I love you always babyyy^^
+
+
+      </p>
+    </section>
+
+  </main>
+
+  <!-- HEART ANIMATION SCRIPT -->
+  <script>
+    const container = document.getElementById("hearts");
+
+    const images = ["heart1", "heart2", "heart3", "heart4", "heart5", "heart6"];
+
+    function createHeart() {
+      const el = document.createElement("div");
+
+      const type = images[Math.floor(Math.random() * images.length)];
+      el.className = "heart " + type;
+
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.top = "100vh";
+
+      const size = 10 + Math.random() * 25;
+      el.style.width = size + "px";
+      el.style.height = size + "px";
+
+      el.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+      container.appendChild(el);
+
+      setTimeout(() => el.remove(), 12000);
+    }
+
+    setInterval(() => {
+      for (let i = 0; i < 3; i++) {
+        createHeart();
+      }
+    }, 200);
+  </script>
+
+</body>
+</html>

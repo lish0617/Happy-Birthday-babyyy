@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HAPPY BIRTDAY BABYYY!!!</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .navbar{
+      position:absolute;
+      top:20px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:25px;
+
+      padding:12px 25px;
+      border-radius:50px;
+
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+
+      box-shadow: 0 0 20px rgba(0,255,120,0.2);
+      z-index:100;
+    }
+
+    .navbar a{
+      color:#fff;
+      font-family: "Times New Roman", serif;
+      font-weight:600;
+      font-size:14px;
+      letter-spacing:1px;
+      transition:0.3s;
+      position:relative;
+      text-decoration:none;
+    }
+
+    .navbar a:hover{
+      color:#7be58a;
+      text-shadow:0 0 10px rgba(123,229,138,0.8);
+    }
+
+    .navbar a::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:#7be58a;
+      transition:0.3s;
+    }
+
+    .navbar a:hover::after{
+      width:100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR (FIXED LINKS) -->
+  <nav class="navbar">
+  <a href="index.html">Home</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="eme.html">random</a>
+</nav>
+
+  <main class="bg">
+
+    <!-- Hearts container -->
+    <div class="hearts" id="hearts">
+      <div class="heart heart1"></div>
+      <div class="heart heart2"></div>
+      <div class="heart heart3"></div>
+      <div class="heart heart4"></div>
+	  <div class="heart heart5"></div>
+	  <div class="heart heart6"></div>
+
+      <div class="heart heart1"></div>
+      <div class="heart heart2"></div>
+      <div class="heart heart3"></div>
+      <div class="heart heart4"></div>
+	  <div class="heart heart5"></div>
+	  <div class="heart heart6"></div>
+	  
+
+      <div class="heart heart1"></div>
+      <div class="heart heart2"></div>
+      <div class="heart heart3"></div>
+      <div class="heart heart4"></div>
+	  <div class="heart heart5"></div>
+	  <div class="heart heart6"></div>
+    </div>
+
+    <section class="content">
+      <h1>Happiest 19th birthday babyyy!</h1>
+      <p>
+        I can't believe it's already been a year and that this is your second birthday since we met, yet it feels like it was just yesterday.
+		Time really does fly so fast when I'm with you. By the time you're reading this, I want to remind you that you mean the world to me.
+		I want you to know how much I appreciate everything you've done for me, from the biggest to even the smallest things; I appreciate it all, baby.
+		You are the most caring, understanding, beautiful, prettiest, and cutest girl I could ever ask for. You are truly the girl of my dreams.
+		I could never thank you enough for all the days you've made me feel loved, cared for, and appreciated. As you celebrate your 19th birthday, I hope that all your dreams, wishes, and prayers come true because you deserve nothing but the very best, baby.
+		Thank you for being my best friend, my comfort person, my answered prayer, and my lover who's always by my side, even during my worst days. Thank you for being my everything.
+		I will always cherish every second I get to spend with you. I know that sometimes we have our ups and downs, but through it all, I will always choose you—today, tomorrow, and at the end of every day, baby.
+		I know there are times when I fail to be the person you truly deserve, and I am genuinely sorry for those moments. But I promise that I will always do my best to make it up to you and become better for us.
+		I love you always, in every way possible, baby. No matter what happens, my love for you will remain the same.
+		Thank you for filling my life with so much happiness, love, and beautiful memories that I will treasure forever.
+		Once again, happiest birthday, babyy. I love you more than words could ever express, and I can't wait to celebrate many more birthdays with you.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- HEART SCRIPT -->
+ <script>
+const container = document.getElementById("hearts");
+
+// include ALL heart styles you actually made in CSS/HTML
+const images = ["heart1", "heart2", "heart3", "heart4", "heart5", "heart6"];
+
+function createHeart() {
+  const el = document.createElement("div");
+
+  // random heart type (now includes 5 and 6)
+  const type = images[Math.floor(Math.random() * images.length)];
+  el.className = "heart " + type;
+
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.top = "100vh";
+
+  // random size variation (helps "pop out" effect more)
+  const size = 10 + Math.random() * 25;
+  el.style.width = size + "px";
+  el.style.height = size + "px";
+
+  // random speed
+  el.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+  container.appendChild(el);
+
+  setTimeout(() => el.remove(), 12000);
+}
+
+// smoother + more consistent spawning
+setInterval(() => {
+  for (let i = 0; i < 3; i++) {
+    createHeart();
+  }
+}, 200);
+</script>
+
+</body>
+</html>
